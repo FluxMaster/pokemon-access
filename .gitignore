@@ -1,1 +1,19 @@
 *.dll
+*.zip
+
+# Agent / Cursor local config
+.cursor/
+AGENTS.md
+*.code-workspace
+
+# Never commit ROM dumps or romhack patches
+*.gb
+*.gbc
+*.gba
+*.nds
+*.dsi
+*.ips
+*.bps
+*.ups
+*.xdelta
+*.ppf

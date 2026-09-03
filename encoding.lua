@@ -1,6 +1,6 @@
-local ffi = require "ffi"
+local ffi = require("ffi")
 local kernel32 = ffi.load("kernel32")
-ffi.cdef[[
+ffi.cdef([[
 int Beep(int x, int y);
 typedef unsigned int UINT;
 typedef unsigned int DWORD;
@@ -20,21 +20,21 @@ int MultiByteToWideChar(UINT CodePage,
 DWORD    dwFlags,
 LPCSTR   lpMultiByteStr, int cbMultiByte,
 LPWSTR  lpWideCharStr, int cchWideChar);
-]]
+]])
 
 local CP_UTF8 = 65001
 local function to_utf16(s)
-local needed = kernel32.MultiByteToWideChar(CP_UTF8, 0, s, -1, nil, 0)
-local buf = ffi.new("wchar_t[?]", needed)
-local written = kernel32.MultiByteToWideChar(CP_UTF8, 0, s, -1, buf, needed)
-return ffi.string(ffi.cast("char *", buf), written*2)
+	local needed = kernel32.MultiByteToWideChar(CP_UTF8, 0, s, -1, nil, 0)
+	local buf = ffi.new("wchar_t[?]", needed)
+	local written = kernel32.MultiByteToWideChar(CP_UTF8, 0, s, -1, buf, needed)
+	return ffi.string(ffi.cast("char *", buf), written * 2)
 end
 
 local function to_utf8(s)
-local needed = kernel32.WideCharToMultiByte(CP_UTF8, 0, s, -1, nil, 0, nil, nil)
-local buf = ffi.new("char[?]", needed)
-local written = kernel32.WideCharToMultiByte(CP_UTF8, 0, s, -1, buf, needed, nil, nil)
-return ffi.string(buf, written - 1)
+	local needed = kernel32.WideCharToMultiByte(CP_UTF8, 0, s, -1, nil, 0, nil, nil)
+	local buf = ffi.new("char[?]", needed)
+	local written = kernel32.WideCharToMultiByte(CP_UTF8, 0, s, -1, buf, needed, nil, nil)
+	return ffi.string(buf, written - 1)
 end
 
-return {to_utf8=to_utf8, to_utf16=to_utf16}
+return { to_utf8 = to_utf8, to_utf16 = to_utf16 }
